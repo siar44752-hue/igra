@@ -474,7 +474,7 @@ function drawQS(){
  const p=PTS[cur.r];
  $('qs').innerHTML=`<span>Выберите баллы:</span>
  <button class="award-btn ${selPoints===p?'sel-plus':''}" onclick="selectPoints(${p})">✔ +${p}</button>
- <button class="award-btn ${selPoints===p/2?'sel-half':''}" onclick="selectPoints(${p/2})">½ +${p/2}</button>
+ <button class="award-btn ${selPoints===Math.floor(p/2)?'sel-half':''}" onclick="selectPoints(${Math.floor(p/2)})">½ +${Math.floor(p/2)}</button>
  <button class="award-btn ${selPoints===-p?'sel-minus':''}" onclick="selectPoints(${-p})">✘ −${p}</button>
  <span style="margin-left:1vw">Команда:</span>
  ${teams.map((x,i)=>`<button class="award-btn ${selTeam===i?'sel-plus':''}" onclick="selectTeam(${i})">${x.n}</button>`).join('')}
@@ -523,6 +523,13 @@ const pl=i=>{if(dsel!==null)$('l'+dsel).classList.remove('sel');dsel=i;$('l'+i).
 function pr(i){if(dsel===null)return;const L=$('l'+dsel),R=$('r'+i);
  if(dsel==i){L.className=R.className='dc done';dd++;dsel=null;dinfo();sOk()}
  else{R.classList.add('no');setTimeout(()=>R.classList.remove('no'),450);sBad()}}
+
+/* ===== НЕДОСТАЮЩАЯ ФУНКЦИЯ ПОКАЗА ОТВЕТА ===== */
+function showAns(){
+ $('qa').classList.add('on');
+ sPick();
+}
+
 document.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;
  const qo=$('q').classList.contains('on'),go=$('game').classList.contains('on');
  if(e.key=='f'||e.key=='F'||e.key=='а'||e.key=='А'){e.preventDefault();toggleFS();return}
